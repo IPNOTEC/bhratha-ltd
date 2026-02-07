@@ -1,0 +1,1787 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bhratha.LTD | Time-Respecting Job Provider Ecosystem</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #000000;
+            --text-main: #FFFFFF;
+            --orange: #FF8C00;
+            --green: #00FF7F;
+            --blue: #007BFF;
+            --purple: #8A2BE2;
+            --gray-50: #FAFAFA;
+            --gray-100: #F5F5F5;
+            --gray-800: #262626;
+            --gray-900: #171717;
+        }
+
+        /* bhratha.LTD Theme */
+        body.ltd-theme {
+            background-color: var(--bg);
+            color: var(--text-main);
+            font-family: 'Inter', sans-serif;
+        }
+
+        body.ltd-theme .ltd-purple {
+            color: var(--purple) !important;
+        }
+
+        body.ltd-theme .ltd-blue {
+            color: var(--blue) !important;
+        }
+
+        body.ltd-theme .ltd-orange {
+            color: var(--orange) !important;
+        }
+
+        body.ltd-theme .btn-ltd {
+            background: linear-gradient(135deg, var(--purple) 0%, var(--blue) 100%);
+            color: white !important;
+            border: none !important;
+        }
+
+        body.ltd-theme .btn-ltd:hover {
+            background: linear-gradient(135deg, var(--blue) 0%, var(--purple) 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(138, 43, 226, 0.3);
+        }
+
+        .section-container {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .section-container.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .legal-card {
+            background: rgba(138, 43, 226, 0.05);
+            border: 1px solid rgba(138, 43, 226, 0.2);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: all 0.3s;
+        }
+
+        .legal-card:hover {
+            border-color: var(--purple);
+            transform: translateY(-3px);
+        }
+
+        .job-type-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin: 0 5px;
+        }
+
+        .badge-hand-y {
+            background: rgba(255, 140, 0, 0.1);
+            color: var(--orange);
+        }
+
+        .badge-hand-e {
+            background: rgba(0, 123, 255, 0.1);
+            color: var(--blue);
+        }
+
+        .badge-hand-i {
+            background: rgba(138, 43, 226, 0.1);
+            color: var(--purple);
+        }
+
+        .milestone-item {
+            background: rgba(255, 255, 255, 0.05);
+            border-left: 3px solid transparent;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 6px;
+            transition: all 0.3s;
+        }
+
+        .milestone-item.completed {
+            border-left-color: var(--green);
+            background: rgba(0, 255, 127, 0.05);
+        }
+
+        .milestone-item:hover {
+            background: rgba(138, 43, 226, 0.05);
+        }
+
+        .company-header {
+            background: linear-gradient(135deg, rgba(138, 43, 226, 0.1) 0%, rgba(0, 123, 255, 0.1) 100%);
+            border-radius: 10px;
+            padding: 30px;
+            margin-bottom: 30px;
+        }
+
+        .form-input-ltd {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            color: white;
+            padding: 14px;
+            width: 100%;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-family: 'Inter', sans-serif;
+            font-size: 0.95rem;
+        }
+
+        .form-input-ltd:focus {
+            outline: none;
+            border-color: var(--purple);
+            box-shadow: 0 0 0 3px rgba(138, 43, 226, 0.1);
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal.active {
+            opacity: 1;
+            pointer-events: all;
+        }
+
+        .modal-content {
+            max-width: 600px;
+            background: var(--bg);
+            border: 1px solid var(--purple);
+            padding: 40px;
+            position: relative;
+            border-radius: 10px;
+            width: 90%;
+            max-height: 80vh;
+            overflow-y: auto;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: white;
+            cursor: pointer;
+            font-size: 24px;
+            z-index: 1001;
+        }
+
+        .checkbox-ltd {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--purple);
+            display: inline-block;
+            margin-right: 12px;
+            position: relative;
+            cursor: pointer;
+            border-radius: 4px;
+            vertical-align: middle;
+        }
+
+        .checkbox-ltd.checked::after {
+            content: '✓';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: var(--purple);
+            font-weight: bold;
+        }
+
+        .dashboard-card-ltd {
+            background: rgba(138, 43, 226, 0.05);
+            border-radius: 10px;
+            padding: 24px;
+            margin-bottom: 24px;
+            border: 1px solid rgba(138, 43, 226, 0.1);
+            transition: all 0.3s;
+        }
+
+        .dashboard-card-ltd:hover {
+            border-color: var(--purple);
+            transform: translateY(-2px);
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--purple);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #9B4DFF;
+        }
+    </style>
+</head>
+<body class="ltd-theme">
+    <!-- Pre-Authentication Container -->
+    <div id="pre-auth-container" class="min-h-screen">
+        <!-- Navigation -->
+        <nav class="border-b border-gray-800 py-4">
+            <div class="max-w-7xl mx-auto px-4">
+                <div class="flex justify-between items-center">
+                    <div class="text-xl font-bold">
+                        <span class="ltd-purple">bhratha</span>
+                        <span class="text-gray-400">.LTD</span>
+                    </div>
+                    <div class="space-x-4">
+                        <button onclick="showSection('about')" class="text-gray-400 hover:text-white transition">About</button>
+                        <button onclick="showAuthModal()" class="btn-ltd px-6 py-2 rounded">Onboard Company</button>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <section class="py-20" style="background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);">
+            <div class="max-w-6xl mx-auto px-4 text-center">
+                <h1 class="text-5xl md:text-6xl font-bold mb-6">
+                    <span class="text-white">TIME</span>
+                    <span class="text-gray-400"> = </span>
+                    <span class="ltd-purple">PRODUCTIVITY</span>
+                </h1>
+                <p class="text-xl text-gray-400 mb-10 max-w-3xl mx-auto">
+                    India's first time-respecting job provider ecosystem. Where organizations meet skilled professionals with sacred deadlines and triple-zero integrity.
+                </p>
+                <div class="space-x-4">
+                    <button onclick="showSection('about')" class="btn-ltd px-8 py-3 rounded text-lg">Learn More</button>
+                    <button onclick="showAuthModal()" class="bg-white text-black px-8 py-3 rounded text-lg font-semibold hover:bg-gray-100 transition">
+                        <i class="fas fa-building mr-2"></i>Onboard Company
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section-container active py-20">
+            <div class="max-w-6xl mx-auto px-4">
+                <h2 class="text-3xl font-bold mb-10 text-center ltd-purple">The bhratha.LTD Advantage</h2>
+                
+                <div class="grid md:grid-cols-3 gap-8 mb-16">
+                    <div class="legal-card">
+                        <div class="text-4xl mb-4 ltd-purple">GST<span class="text-gray-400">+</span></div>
+                        <h3 class="text-xl mb-3">Legal Compliance</h3>
+                        <p class="text-gray-400">Verified organizations with PAN, TAN, GST and official registration</p>
+                    </div>
+                    
+                    <div class="legal-card">
+                        <div class="text-4xl mb-4 ltd-purple">SPOC</div>
+                        <h3 class="text-xl mb-3">Single Point of Contact</h3>
+                        <p class="text-gray-400">One designated operator with @bhratha.ltd email for all communications</p>
+                    </div>
+                    
+                    <div class="legal-card">
+                        <div class="text-4xl mb-4 ltd-purple">100%</div>
+                        <h3 class="text-xl mb-3">Outcome Driven</h3>
+                        <p class="text-gray-400">Clear milestones, timely payments, and guaranteed deliverables</p>
+                    </div>
+                </div>
+
+                <!-- Job Classification System -->
+                <div class="mb-20">
+                    <h3 class="text-2xl font-bold mb-8 text-center ltd-purple">Three-Tier Job Classification</h3>
+                    <div class="space-y-8">
+                        <div class="p-6 border-l-4 border-orange-500 pl-6 bg-gray-900 rounded-r-lg">
+                            <div class="flex items-center mb-3">
+                                <div class="job-type-badge badge-hand-y mr-4">HAND-Y-MEN</div>
+                                <span class="text-gray-400">Daily Physical Jobs</span>
+                            </div>
+                            <h4 class="text-xl mb-3">Daily Completion | Physical Tasks</h4>
+                            <p class="text-gray-400">Plumbing, electrical work, carpentry, delivery, maintenance, assembly, installation, repairs</p>
+                            <div class="mt-4 text-orange-500 font-semibold">₹1,001 per day | 24-hour deadlines</div>
+                        </div>
+                        
+                        <div class="p-6 border-l-4 border-blue-500 pl-6 bg-gray-900 rounded-r-lg">
+                            <div class="flex items-center mb-3">
+                                <div class="job-type-badge badge-hand-e mr-4">HAND-E-MEN</div>
+                                <span class="text-gray-400">Weekly Electronic Jobs</span>
+                            </div>
+                            <h4 class="text-xl mb-3">Weekly Completion | Electronic Tasks</h4>
+                            <p class="text-gray-400">Appliance repair, wiring, device setup, system installation, equipment maintenance</p>
+                            <div class="mt-4 text-blue-500 font-semibold">₹10,001 per week | 7-day deadlines</div>
+                        </div>
+                        
+                        <div class="p-6 border-l-4 border-purple-500 pl-6 bg-gray-900 rounded-r-lg">
+                            <div class="flex items-center mb-3">
+                                <div class="job-type-badge badge-hand-i mr-4">HAND-I-MEN</div>
+                                <span class="text-gray-400">Monthly Internet Jobs</span>
+                            </div>
+                            <h4 class="text-xl mb-3">Monthly Completion | Digital Tasks</h4>
+                            <p class="text-gray-400">Website development, mobile apps, IoT solutions, digital marketing, software development</p>
+                            <div class="mt-4 text-purple-500 font-semibold">₹100,001 per month | 30-day deadlines</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Onboarding CTA -->
+                <div class="text-center">
+                    <button onclick="showAuthModal()" class="btn-ltd px-10 py-4 rounded text-xl">
+                        <i class="fas fa-building mr-3"></i>Onboard Your Organization
+                    </button>
+                    <p class="text-gray-500 mt-4 text-sm">GST verification required for bhratha.LTD access</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="border-t border-gray-800 py-8 mt-20">
+            <div class="max-w-6xl mx-auto px-4 text-center text-gray-500">
+                <p>bhratha.LTD | Time-Respecting Job Provider Ecosystem</p>
+                <p class="text-sm mt-2">For Registered Organizations | Est. 2024</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Post-Authentication Container (Initially Hidden) -->
+    <div id="post-auth-container" style="display: none;" class="min-h-screen">
+        <!-- Main Content -->
+        <div class="max-w-7xl mx-auto px-4 py-8">
+            <!-- Company Header -->
+            <header class="mb-12 company-header">
+                <div class="flex justify-between items-center">
+                    <div>
+                        <h1 class="text-3xl font-bold" id="company-name-display">Loading...</h1>
+                        <p class="text-gray-400 text-sm mt-1" id="company-email-display">the_company@bhratha.ltd</p>
+                        <div class="flex items-center mt-3">
+                            <div class="integrity-badge mr-3" style="background: rgba(138, 43, 226, 0.1); color: var(--purple);">
+                                <i class="fas fa-check-circle mr-2"></i>GST Verified
+                            </div>
+                            <div class="integrity-badge" style="background: rgba(0, 123, 255, 0.1); color: var(--blue);">
+                                <i class="fas fa-user-tie mr-2"></i>SPOC: <span id="spoc-name">Loading...</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center space-x-4">
+                        <div class="text-right">
+                            <div id="company-balance" class="text-xl font-bold ltd-purple">₹0</div>
+                            <div class="text-xs text-gray-400">Escrow Balance</div>
+                        </div>
+                        <button onclick="logout()" class="px-4 py-2 text-sm border border-purple-500 text-purple-500 rounded hover:bg-purple-500 hover:text-white transition">
+                            <i class="fas fa-sign-out-alt mr-2"></i>Logout
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Navigation -->
+                <nav class="mt-8 border-b border-gray-800">
+                    <div class="flex space-x-8">
+                        <button onclick="showSection('dashboard')" class="py-3 border-b-2 border-transparent hover:border-purple-500 transition nav-btn active" data-section="dashboard">Dashboard</button>
+                        <button onclick="showSection('create-job')" class="py-3 border-b-2 border-transparent hover:border-purple-500 transition nav-btn" data-section="create-job">Create Job</button>
+                        <button onclick="showSection('jobs')" class="py-3 border-b-2 border-transparent hover:border-purple-500 transition nav-btn" data-section="jobs">Active Jobs</button>
+                        <button onclick="showSection('milestones')" class="py-3 border-b-2 border-transparent hover:border-purple-500 transition nav-btn" data-section="milestones">Milestones</button>
+                        <button onclick="showSection('company')" class="py-3 border-b-2 border-transparent hover:border-purple-500 transition nav-btn" data-section="company">Company Profile</button>
+                        <button onclick="showSection('billing')" class="py-3 border-b-2 border-transparent hover:border-purple-500 transition nav-btn" data-section="billing">Billing</button>
+                    </div>
+                </nav>
+            </header>
+
+            <!-- Dashboard Section -->
+            <section id="dashboard" class="section-container active">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold mb-2">Welcome, <span id="company-spoc">SPOC</span></h2>
+                    <p class="text-gray-400">Your time-respecting job provider dashboard</p>
+                </div>
+
+                <!-- Company Stats -->
+                <div class="grid md:grid-cols-4 gap-6 mb-8">
+                    <div class="dashboard-card-ltd">
+                        <div class="text-3xl font-bold ltd-purple" id="active-jobs-count">0</div>
+                        <div class="text-gray-400">Active Jobs</div>
+                    </div>
+                    
+                    <div class="dashboard-card-ltd">
+                        <div class="text-3xl font-bold ltd-purple" id="completed-jobs-count">0</div>
+                        <div class="text-gray-400">Jobs Completed</div>
+                    </div>
+                    
+                    <div class="dashboard-card-ltd">
+                        <div class="text-3xl font-bold ltd-purple">₹<span id="total-spent">0</span></div>
+                        <div class="text-gray-400">Total Spent</div>
+                    </div>
+                    
+                    <div class="dashboard-card-ltd">
+                        <div class="text-3xl font-bold ltd-purple" id="on-time-rate">100%</div>
+                        <div class="text-gray-400">On-Time Delivery</div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="grid md:grid-cols-2 gap-8 mb-12">
+                    <div class="dashboard-card-ltd">
+                        <h3 class="text-xl mb-4 ltd-purple">Create New Job</h3>
+                        <p class="text-gray-400 mb-6">Post a time-respecting job with clear milestones</p>
+                        <div class="space-y-4 mb-6">
+                            <div class="flex items-center">
+                                <div class="job-type-badge badge-hand-y">HAND-Y-MEN</div>
+                                <div class="ml-4">
+                                    <div class="font-medium">Daily Physical Jobs</div>
+                                    <div class="text-sm text-gray-400">₹1,001 per day</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="job-type-badge badge-hand-e">HAND-E-MEN</div>
+                                <div class="ml-4">
+                                    <div class="font-medium">Weekly Electronic Jobs</div>
+                                    <div class="text-sm text-gray-400">₹10,001 per week</div>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center">
+                                <div class="job-type-badge badge-hand-i">HAND-I-MEN</div>
+                                <div class="ml-4">
+                                    <div class="font-medium">Monthly Internet Jobs</div>
+                                    <div class="text-sm text-gray-400">₹100,001 per month</div>
+                                </div>
+                            </div>
+                        </div>
+                        <button onclick="showSection('create-job')" class="btn-ltd w-full py-3">
+                            <i class="fas fa-plus-circle mr-2"></i>Create Job
+                        </button>
+                    </div>
+                    
+                    <div class="dashboard-card-ltd">
+                        <h3 class="text-xl mb-4 ltd-purple">Pending Milestones</h3>
+                        <p class="text-gray-400 mb-6">Review and approve completed work</p>
+                        <div id="pending-milestones-list">
+                            <p class="text-gray-400 text-center py-4">No pending milestones</p>
+                        </div>
+                        <button onclick="showSection('milestones')" class="w-full py-3 border border-purple-500 text-purple-500 rounded hover:bg-purple-500 hover:text-white transition mt-4">
+                            View All Milestones
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="dashboard-card-ltd">
+                    <h3 class="text-xl mb-6 ltd-purple">Recent Activity</h3>
+                    <div id="company-activity" class="text-gray-400">
+                        <p>No activity yet. Create your first job to begin.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Create Job Section -->
+            <section id="create-job" class="section-container">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold mb-2">Create Time-Respecting Job</h2>
+                    <p class="text-gray-400">Define clear milestones and sacred deadlines</p>
+                </div>
+
+                <!-- Job Creation Form -->
+                <div class="dashboard-card-ltd mb-8">
+                    <div class="space-y-6">
+                        <!-- Job Type Selection -->
+                        <div>
+                            <label class="block mb-3 text-lg font-medium">Job Type</label>
+                            <div class="grid md:grid-cols-3 gap-4">
+                                <div class="job-type-option p-6 border border-gray-800 rounded-lg cursor-pointer text-center" data-type="hand-y">
+                                    <div class="job-type-badge badge-hand-y mb-4">HAND-Y-MEN</div>
+                                    <div class="font-bold mb-2">Daily Physical Jobs</div>
+                                    <div class="text-gray-400 text-sm mb-3">24-hour deadlines</div>
+                                    <div class="ltd-purple font-bold">₹1,001 per day</div>
+                                </div>
+                                
+                                <div class="job-type-option p-6 border border-gray-800 rounded-lg cursor-pointer text-center" data-type="hand-e">
+                                    <div class="job-type-badge badge-hand-e mb-4">HAND-E-MEN</div>
+                                    <div class="font-bold mb-2">Weekly Electronic Jobs</div>
+                                    <div class="text-gray-400 text-sm mb-3">7-day deadlines</div>
+                                    <div class="ltd-blue font-bold">₹10,001 per week</div>
+                                </div>
+                                
+                                <div class="job-type-option p-6 border border-gray-800 rounded-lg cursor-pointer text-center active" data-type="hand-i">
+                                    <div class="job-type-badge badge-hand-i mb-4">HAND-I-MEN</div>
+                                    <div class="font-bold mb-2">Monthly Internet Jobs</div>
+                                    <div class="text-gray-400 text-sm mb-3">30-day deadlines</div>
+                                    <div class="text-purple-500 font-bold">₹100,001 per month</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Job Details -->
+                        <div>
+                            <label class="block mb-3 text-lg font-medium">Job Details</label>
+                            <input type="text" id="job-title" class="form-input-ltd" placeholder="Job Title (e.g., Website Development)">
+                            <textarea id="job-description" class="form-input-ltd" rows="4" placeholder="Detailed job description with specific requirements"></textarea>
+                            
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <input type="number" id="job-budget" class="form-input-ltd" placeholder="Budget Amount (₹)">
+                                <input type="number" id="job-duration" class="form-input-ltd" placeholder="Duration in days">
+                            </div>
+                        </div>
+
+                        <!-- Milestones -->
+                        <div>
+                            <label class="block mb-3 text-lg font-medium">Milestones (Payment Triggers)</label>
+                            <div id="milestones-container">
+                                <div class="milestone-item">
+                                    <div class="flex justify-between mb-2">
+                                        <input type="text" class="form-input-ltd bg-transparent border-none p-0" placeholder="Milestone description">
+                                        <input type="number" class="form-input-ltd bg-transparent border-none p-0 w-24" placeholder="₹">
+                                    </div>
+                                    <textarea class="form-input-ltd bg-transparent border-none p-0 text-sm" rows="2" placeholder="Acceptance criteria"></textarea>
+                                </div>
+                            </div>
+                            <button onclick="addMilestone()" class="btn-ltd py-2 px-4 mt-4">
+                                <i class="fas fa-plus mr-2"></i>Add Milestone
+                            </button>
+                        </div>
+
+                        <!-- Required Skills -->
+                        <div>
+                            <label class="block mb-3 text-lg font-medium">Required Skills</label>
+                            <div class="flex flex-wrap gap-2 mb-4" id="skills-tags">
+                                <!-- Skills will be added here -->
+                            </div>
+                            <div class="flex">
+                                <input type="text" id="new-skill" class="form-input-ltd rounded-r-none" placeholder="Add skill">
+                                <button onclick="addSkill()" class="btn-ltd rounded-l-none px-6">Add</button>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button onclick="createJob()" class="btn-ltd w-full py-4 text-lg">
+                            <i class="fas fa-paper-plane mr-2"></i>Create Job with Godlined Agreement
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Template Examples -->
+                <div class="dashboard-card-ltd">
+                    <h3 class="text-xl mb-4 ltd-purple">Job Templates</h3>
+                    <div class="space-y-6">
+                        <div>
+                            <h4 class="font-bold mb-2">HAND-Y-MEN Example: Office Setup</h4>
+                            <p class="text-gray-400 mb-2">Milestone 1: Furniture assembly (₹500) - All furniture assembled correctly</p>
+                            <p class="text-gray-400 mb-2">Milestone 2: Electrical setup (₹300) - All outlets working, lights installed</p>
+                            <p class="text-gray-400">Milestone 3: Cleanup (₹200) - Area clean, waste removed</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-bold mb-2">HAND-E-MEN Example: Network Installation</h4>
+                            <p class="text-gray-400 mb-2">Milestone 1: Site survey (₹2,000) - Network plan created</p>
+                            <p class="text-gray-400 mb-2">Milestone 2: Cable installation (₹5,000) - All cables installed and tested</p>
+                            <p class="text-gray-400">Milestone 3: Router configuration (₹3,001) - Network operational</p>
+                        </div>
+                        
+                        <div>
+                            <h4 class="font-bold mb-2">HAND-I-MEN Example: E-commerce Website</h4>
+                            <p class="text-gray-400 mb-2">Milestone 1: Design approval (₹20,000) - Mockups approved</p>
+                            <p class="text-gray-400 mb-2">Milestone 2: Frontend development (₹40,000) - All pages functional</p>
+                            <p class="text-gray-400 mb-2">Milestone 3: Backend integration (₹30,000) - Payment and cart working</p>
+                            <p class="text-gray-400">Milestone 4: Testing & launch (₹10,001) - Site live and tested</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Active Jobs Section -->
+            <section id="jobs" class="section-container">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold mb-2">Active Jobs</h2>
+                    <p class="text-gray-400">Monitor and manage your time-respecting jobs</p>
+                </div>
+
+                <!-- Job Filters -->
+                <div class="dashboard-card-ltd mb-8">
+                    <div class="grid md:grid-cols-4 gap-4">
+                        <select class="form-input-ltd" id="filter-job-type">
+                            <option value="">All Job Types</option>
+                            <option value="hand-y">HAND-Y-MEN (Daily)</option>
+                            <option value="hand-e">HAND-E-MEN (Weekly)</option>
+                            <option value="hand-i">HAND-I-MEN (Monthly)</option>
+                        </select>
+                        
+                        <select class="form-input-ltd" id="filter-job-status">
+                            <option value="">All Status</option>
+                            <option value="open">Open</option>
+                            <option value="in-progress">In Progress</option>
+                            <option value="milestone-pending">Milestone Pending</option>
+                            <option value="completed">Completed</option>
+                        </select>
+                        
+                        <input type="text" class="form-input-ltd" placeholder="Search jobs...">
+                        
+                        <button onclick="filterCompanyJobs()" class="btn-ltd">Filter Jobs</button>
+                    </div>
+                </div>
+
+                <!-- Job Listings -->
+                <div id="company-job-listings">
+                    <!-- Jobs will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Milestones Section -->
+            <section id="milestones" class="section-container">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold mb-2">Milestone Management</h2>
+                    <p class="text-gray-400">Review and approve completed work</p>
+                </div>
+
+                <!-- Milestone Tabs -->
+                <div class="mb-8">
+                    <div class="flex space-x-4 mb-6">
+                        <button onclick="showMilestoneTab('pending')" class="px-6 py-3 rounded-lg milestone-tab active" data-tab="pending">Pending Review</button>
+                        <button onclick="showMilestoneTab('approved')" class="px-6 py-3 rounded-lg milestone-tab" data-tab="approved">Approved</button>
+                        <button onclick="showMilestoneTab('paid')" class="px-6 py-3 rounded-lg milestone-tab" data-tab="paid">Paid</button>
+                    </div>
+                </div>
+
+                <!-- Milestones List -->
+                <div id="milestones-list">
+                    <!-- Milestones will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Company Profile Section -->
+            <section id="company" class="section-container">
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="md:col-span-1">
+                        <!-- Company Details -->
+                        <div class="dashboard-card-ltd">
+                            <div class="text-center mb-6">
+                                <div class="w-32 h-32 bg-gradient-to-br from-purple-500/20 to-blue-500/20 rounded-full mx-auto mb-4 flex items-center justify-center">
+                                    <i class="fas fa-building text-4xl ltd-purple"></i>
+                                </div>
+                                <h3 id="company-name-full" class="text-xl font-bold mb-2">Loading...</h3>
+                                <div class="integrity-badge inline-block mb-4" style="background: rgba(0, 255, 127, 0.1); color: var(--green);">
+                                    <i class="fas fa-shield-alt mr-2"></i>GST Verified
+                                </div>
+                            </div>
+                            
+                            <div class="space-y-4">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">GST Number</span>
+                                    <span class="font-mono" id="company-gst">Loading...</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">PAN Number</span>
+                                    <span class="font-mono" id="company-pan">Loading...</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">TAN Number</span>
+                                    <span class="font-mono" id="company-tan">Loading...</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Website</span>
+                                    <a href="#" id="company-website" class="ltd-blue hover:underline">Loading...</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- SPOC Details -->
+                        <div class="dashboard-card-ltd mt-6">
+                            <h4 class="font-bold mb-4 ltd-purple">SPOC Details</h4>
+                            <div class="space-y-4">
+                                <div>
+                                    <div class="text-sm text-gray-400">Full Name</div>
+                                    <div id="spoc-full-name" class="font-medium">Loading...</div>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-gray-400">Email</div>
+                                    <div id="spoc-email" class="font-medium">the_company@bhratha.ltd</div>
+                                </div>
+                                <div>
+                                    <div class="text-sm text-gray-400">Mobile</div>
+                                    <div id="spoc-mobile" class="font-medium">Loading...</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="md:col-span-2">
+                        <!-- Company Performance -->
+                        <div class="dashboard-card-ltd mb-6">
+                            <h3 class="text-xl font-bold mb-4 ltd-purple">Company Performance</h3>
+                            <div class="grid md:grid-cols-2 gap-6">
+                                <div>
+                                    <h4 class="font-bold mb-3">Job Statistics</h4>
+                                    <div class="space-y-3">
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-400">Total Jobs Posted</span>
+                                            <span id="total-jobs-posted">0</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-400">Avg. Completion Time</span>
+                                            <span id="avg-completion-time">0 days</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-400">Satisfaction Rating</span>
+                                            <span id="satisfaction-rating">5.0</span>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h4 class="font-bold mb-3">Financial Overview</h4>
+                                    <div class="space-y-3">
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-400">Total Escrow</span>
+                                            <span class="ltd-purple font-bold" id="total-escrow">₹0</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-400">Paid to Workers</span>
+                                            <span id="total-paid">₹0</span>
+                                        </div>
+                                        <div class="flex justify-between">
+                                            <span class="text-gray-400">Platform Fees</span>
+                                            <span id="platform-fees">₹0</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Company Email -->
+                        <div class="dashboard-card-ltd mb-6">
+                            <h4 class="font-bold mb-4 ltd-purple">@bhratha.ltd Email</h4>
+                            <p class="text-gray-400 mb-4">Your official communication channel with guaranteed human response</p>
+                            <div class="p-4 bg-gray-900 rounded-lg mb-4">
+                                <div class="font-mono text-center text-lg" id="company-bhratha-email">the_company@bhratha.ltd</div>
+                            </div>
+                            <p class="text-sm text-gray-500">
+                                <i class="fas fa-check-circle mr-2 text-green-500"></i>
+                                All communications are tracked and accountable
+                            </p>
+                        </div>
+
+                        <!-- Legal Documents -->
+                        <div class="dashboard-card-ltd">
+                            <h4 class="font-bold mb-4 ltd-purple">Legal Documents</h4>
+                            <div class="space-y-3">
+                                <div class="flex justify-between items-center p-3 bg-gray-900 rounded">
+                                    <div>
+                                        <div class="font-medium">GST Certificate</div>
+                                        <div class="text-sm text-gray-400">Verified on bhratha.LTD</div>
+                                    </div>
+                                    <button class="px-4 py-2 border border-purple-500 text-purple-500 rounded hover:bg-purple-500 hover:text-white transition text-sm">
+                                        View
+                                    </button>
+                                </div>
+                                
+                                <div class="flex justify-between items-center p-3 bg-gray-900 rounded">
+                                    <div>
+                                        <div class="font-medium">Company Registration</div>
+                                        <div class="text-sm text-gray-400">Official registration document</div>
+                                    </div>
+                                    <button class="px-4 py-2 border border-purple-500 text-purple-500 rounded hover:bg-purple-500 hover:text-white transition text-sm">
+                                        View
+                                    </button>
+                                </div>
+                                
+                                <div class="flex justify-between items-center p-3 bg-gray-900 rounded">
+                                    <div>
+                                        <div class="font-medium">SPOC Authorization</div>
+                                        <div class="text-sm text-gray-400">Single Point of Contact letter</div>
+                                    </div>
+                                    <button class="px-4 py-2 border border-purple-500 text-purple-500 rounded hover:bg-purple-500 hover:text-white transition text-sm">
+                                        View
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Billing Section -->
+            <section id="billing" class="section-container">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold mb-2">Billing & Payments</h2>
+                    <p class="text-gray-400">Manage your escrow and payments</p>
+                </div>
+
+                <!-- Escrow Balance -->
+                <div class="dashboard-card-ltd mb-8">
+                    <div class="flex justify-between items-center mb-6">
+                        <div>
+                            <div class="text-3xl font-bold ltd-purple" id="escrow-balance">₹0</div>
+                            <div class="text-gray-400">Available Escrow Balance</div>
+                        </div>
+                        <button onclick="showAddEscrowModal()" class="btn-ltd px-6 py-3">
+                            <i class="fas fa-plus-circle mr-2"></i>Add to Escrow
+                        </button>
+                    </div>
+                    
+                    <div class="text-sm text-gray-500">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        Funds are released to workers only upon milestone approval. 2% platform fee applies.
+                    </div>
+                </div>
+
+                <!-- Recent Transactions -->
+                <div class="dashboard-card-ltd mb-8">
+                    <h3 class="text-xl mb-6 ltd-purple">Recent Transactions</h3>
+                    <div id="transactions-list">
+                        <p class="text-gray-400 text-center py-4">No transactions yet</p>
+                    </div>
+                </div>
+
+                <!-- Invoices -->
+                <div class="dashboard-card-ltd">
+                    <h3 class="text-xl mb-6 ltd-purple">Invoices</h3>
+                    <div class="overflow-x-auto">
+                        <table class="w-full">
+                            <thead>
+                                <tr class="border-b border-gray-800">
+                                    <th class="text-left py-3">Invoice #</th>
+                                    <th class="text-left py-3">Date</th>
+                                    <th class="text-left py-3">Amount</th>
+                                    <th class="text-left py-3">Status</th>
+                                    <th class="text-left py-3">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="invoices-table">
+                                <tr>
+                                    <td colspan="5" class="text-center py-4 text-gray-400">No invoices yet</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <!-- Authentication Modal -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <div class="close-modal" onclick="closeModal('auth-modal')">&times;</div>
+            <h2 class="text-2xl mb-6 ltd-purple">Company Onboarding</h2>
+            
+            <div class="mb-8">
+                <p class="text-gray-400 mb-6">Legal verification required for bhratha.LTD access</p>
+                
+                <!-- Company Details -->
+                <div class="space-y-4">
+                    <input type="text" id="company-name" class="form-input-ltd" placeholder="Legal Name of Organization">
+                    <input type="text" id="company-pan-input" class="form-input-ltd" placeholder="PAN Number (10 characters)" maxlength="10">
+                    <input type="text" id="company-tan-input" class="form-input-ltd" placeholder="TAN Number (10 digits)" maxlength="10">
+                    <input type="text" id="company-gst-input" class="form-input-ltd" placeholder="GST Number (15 characters)" maxlength="15">
+                    <input type="url" id="company-website-input" class="form-input-ltd" placeholder="Official Website">
+                    <input type="text" id="company-registration" class="form-input-ltd" placeholder="Company Registration Number">
+                </div>
+                
+                <!-- SPOC Details -->
+                <h4 class="text-lg mt-8 mb-4 ltd-purple">SPOC (Single Point of Contact) Details</h4>
+                <div class="space-y-4">
+                    <input type="text" id="spoc-name-input" class="form-input-ltd" placeholder="SPOC Full Name">
+                    <input type="email" id="spoc-email-input" class="form-input-ltd" placeholder="SPOC Email">
+                    <input type="tel" id="spoc-phone-input" class="form-input-ltd" placeholder="SPOC Mobile Number">
+                    <input type="text" id="spoc-designation" class="form-input-ltd" placeholder="Designation">
+                </div>
+                
+                <!-- Agreements -->
+                <div class="mt-6">
+                    <div class="flex items-center mb-4">
+                        <div class="checkbox-ltd" onclick="toggleCheckbox(this)"></div>
+                        <span class="text-sm">I confirm all legal details are accurate and verified</span>
+                    </div>
+                    <div class="flex items-center mb-4">
+                        <div class="checkbox-ltd" onclick="toggleCheckbox(this)"></div>
+                        <span class="text-sm">SPOC has full authority to represent the company</span>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="checkbox-ltd" onclick="toggleCheckbox(this)"></div>
+                        <span class="text-sm">I accept the Time-Respecting Charter and payment terms</span>
+                    </div>
+                </div>
+            </div>
+            
+            <button onclick="verifyLegalDetails()" class="btn-ltd w-full py-3 mb-4">
+                <i class="fas fa-file-contract mr-2"></i>Verify Legal Details
+            </button>
+            
+            <div id="otp-verification-section" style="display: none;">
+                <p class="text-gray-400 mb-4">OTP sent to SPOC mobile for verification</p>
+                <input type="text" id="legal-otp" class="form-input-ltd mb-4" placeholder="Enter 6-digit OTP" maxlength="6">
+                <button onclick="completeOnboarding()" class="btn-ltd w-full py-3">
+                    <i class="fas fa-check-circle mr-2"></i>Complete Onboarding
+                </button>
+            </div>
+            
+            <p class="text-xs text-gray-500 mt-6 text-center">
+                All legal documents are encrypted and stored securely. SPOC assumes full responsibility for company actions.
+            </p>
+        </div>
+    </div>
+
+    <!-- Add Escrow Modal -->
+    <div id="escrow-modal" class="modal">
+        <div class="modal-content">
+            <div class="close-modal" onclick="closeModal('escrow-modal')">&times;</div>
+            <h2 class="text-2xl mb-6 ltd-purple">Add to Escrow</h2>
+            
+            <div class="mb-6">
+                <p class="text-gray-400 mb-6">Add funds to escrow for automatic milestone payments</p>
+                
+                <div class="text-center mb-8">
+                    <div class="text-5xl ltd-purple mb-4" id="escrow-amount-display">₹0</div>
+                    <p class="text-gray-400 mb-2">Minimum ₹10,000 recommended</p>
+                </div>
+                
+                <div class="grid grid-cols-3 gap-3 mb-6">
+                    <button onclick="setEscrowAmount(10000)" class="p-3 border border-gray-800 rounded-lg hover:border-purple-500 transition">₹10,000</button>
+                    <button onclick="setEscrowAmount(50000)" class="p-3 border border-gray-800 rounded-lg hover:border-purple-500 transition">₹50,000</button>
+                    <button onclick="setEscrowAmount(100000)" class="p-3 border border-gray-800 rounded-lg hover:border-purple-500 transition">₹1,00,000</button>
+                    <button onclick="setEscrowAmount(500000)" class="p-3 border border-gray-800 rounded-lg hover:border-purple-500 transition">₹5,00,000</button>
+                    <button onclick="setEscrowAmount(1000000)" class="p-3 border border-gray-800 rounded-lg hover:border-purple-500 transition">₹10,00,000</button>
+                    <button onclick="setEscrowAmount(5000000)" class="p-3 border border-gray-800 rounded-lg hover:border-purple-500 transition">₹50,00,000</button>
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block mb-2 text-sm">Custom Amount (₹)</label>
+                    <input type="number" id="custom-escrow" class="form-input-ltd" placeholder="Enter amount" min="10000">
+                </div>
+                
+                <div class="mb-4">
+                    <label class="block mb-2 text-sm">Payment Method</label>
+                    <select id="escrow-payment-method" class="form-input-ltd">
+                        <option value="netbanking">Net Banking</option>
+                        <option value="upi">UPI</option>
+                        <option value="card">Credit/Debit Card</option>
+                    </select>
+                </div>
+            </div>
+            
+            <button onclick="processEscrowPayment()" class="btn-ltd w-full py-3">
+                <i class="fas fa-lock mr-2"></i>Add to Escrow
+            </button>
+            
+            <p class="text-xs text-gray-500 mt-6 text-center">
+                2% platform fee applies. Funds are secured with triple-zero accounting.
+            </p>
+        </div>
+    </div>
+
+    <!-- Milestone Approval Modal -->
+    <div id="milestone-modal" class="modal">
+        <div class="modal-content">
+            <div class="close-modal" onclick="closeModal('milestone-modal')">&times;</div>
+            <h2 class="text-2xl mb-6 ltd-purple">Approve Milestone</h2>
+            
+            <div id="milestone-modal-content">
+                <!-- Content will be loaded dynamically -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="modal">
+        <div class="modal-content text-center">
+            <div class="text-6xl mb-8" style="color: var(--green);">✓</div>
+            <h2 class="text-2xl mb-4" id="success-title">Success!</h2>
+            <p class="text-gray-400 mb-8" id="success-message">Operation completed successfully.</p>
+            <button onclick="closeModal('success-modal')" class="btn-ltd px-8 py-3">
+                Continue
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ==================== STATE MANAGEMENT ====================
+        let companyState = {
+            authenticated: false,
+            company: {
+                name: '',
+                legalName: '',
+                pan: '',
+                tan: '',
+                gst: '',
+                website: '',
+                registration: '',
+                email: '',
+                spoc: {
+                    name: '',
+                    email: '',
+                    phone: '',
+                    designation: ''
+                }
+            },
+            stats: {
+                activeJobs: 0,
+                completedJobs: 0,
+                totalSpent: 0,
+                onTimeRate: 100,
+                totalEscrow: 0,
+                totalPaid: 0,
+                platformFees: 0
+            },
+            jobs: [],
+            milestones: [],
+            transactions: [],
+            invoices: []
+        };
+
+        // ==================== UTILITY FUNCTIONS ====================
+        function formatCurrency(amount) {
+            return '₹' + amount.toLocaleString('en-IN');
+        }
+
+        function showSuccess(title, message) {
+            document.getElementById('success-title').textContent = title;
+            document.getElementById('success-message').textContent = message;
+            showModal('success-modal');
+        }
+
+        function generateCompanyEmail(companyName) {
+            const cleanName = companyName.toLowerCase()
+                .replace(/\s+/g, '_')
+                .replace(/[^a-z0-9_]/g, '')
+                .substring(0, 20);
+            return `the_${cleanName}@bhratha.ltd`;
+        }
+
+        // ==================== UI FUNCTIONS ====================
+        function showSection(sectionId) {
+            // Hide all sections
+            document.querySelectorAll('.section-container').forEach(section => {
+                section.classList.remove('active');
+            });
+            
+            // Update navigation
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.remove('border-purple-500');
+            });
+            
+            // Show selected section
+            const targetSection = document.getElementById(sectionId);
+            if (targetSection) {
+                targetSection.classList.add('active');
+                
+                // Update navigation button
+                const navBtn = document.querySelector(`.nav-btn[data-section="${sectionId}"]`);
+                if (navBtn) {
+                    navBtn.classList.add('active');
+                    navBtn.classList.add('border-purple-500');
+                }
+            }
+            
+            // Load section-specific data
+            if (sectionId === 'jobs') {
+                loadCompanyJobs();
+            } else if (sectionId === 'milestones') {
+                loadMilestones();
+            } else if (sectionId === 'billing') {
+                loadTransactions();
+                loadInvoices();
+            }
+        }
+
+        function showMilestoneTab(tabId) {
+            // Update UI
+            document.querySelectorAll('.milestone-tab').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.remove('bg-purple-500');
+                btn.classList.remove('text-black');
+            });
+            
+            const tabBtn = document.querySelector(`.milestone-tab[data-tab="${tabId}"]`);
+            if (tabBtn) {
+                tabBtn.classList.add('active');
+                tabBtn.classList.add('bg-purple-500');
+                tabBtn.classList.add('text-black');
+            }
+            
+            // Filter milestones
+            loadMilestones(tabId);
+        }
+
+        // ==================== AUTHENTICATION & ONBOARDING ====================
+        function showAuthModal() {
+            showModal('auth-modal');
+        }
+
+        function verifyLegalDetails() {
+            const companyName = document.getElementById('company-name').value;
+            const pan = document.getElementById('company-pan-input').value;
+            const tan = document.getElementById('company-tan-input').value;
+            const gst = document.getElementById('company-gst-input').value;
+            const website = document.getElementById('company-website-input').value;
+            const registration = document.getElementById('company-registration').value;
+            const spocName = document.getElementById('spoc-name-input').value;
+            const spocEmail = document.getElementById('spoc-email-input').value;
+            const spocPhone = document.getElementById('spoc-phone-input').value;
+            
+            // Basic validation
+            if (!companyName || companyName.length < 2) {
+                alert('Please enter a valid company name');
+                return;
+            }
+            
+            if (!pan || pan.length !== 10) {
+                alert('PAN number must be 10 characters');
+                return;
+            }
+            
+            if (!tan || tan.length !== 10) {
+                alert('TAN number must be 10 digits');
+                return;
+            }
+            
+            if (!gst || gst.length !== 15) {
+                alert('GST number must be 15 characters');
+                return;
+            }
+            
+            if (!website || !website.includes('.')) {
+                alert('Please enter a valid website URL');
+                return;
+            }
+            
+            if (!spocName || spocName.length < 2) {
+                alert('Please enter SPOC name');
+                return;
+            }
+            
+            if (!spocEmail || !spocEmail.includes('@')) {
+                alert('Please enter a valid SPOC email');
+                return;
+            }
+            
+            if (!spocPhone || spocPhone.length < 10) {
+                alert('Please enter a valid SPOC phone number');
+                return;
+            }
+            
+            // Show OTP verification
+            document.getElementById('otp-verification-section').style.display = 'block';
+            showSuccess('Legal Details Verified', 'OTP sent to SPOC mobile for final verification');
+        }
+
+        function completeOnboarding() {
+            const otp = document.getElementById('legal-otp').value;
+            
+            if (!otp || otp.length !== 6 || !/^\d+$/.test(otp)) {
+                alert('Please enter a valid 6-digit OTP');
+                return;
+            }
+            
+            // Save company data
+            companyState.company.name = document.getElementById('company-name').value;
+            companyState.company.legalName = document.getElementById('company-name').value;
+            companyState.company.pan = document.getElementById('company-pan-input').value;
+            companyState.company.tan = document.getElementById('company-tan-input').value;
+            companyState.company.gst = document.getElementById('company-gst-input').value;
+            companyState.company.website = document.getElementById('company-website-input').value;
+            companyState.company.registration = document.getElementById('company-registration').value;
+            companyState.company.spoc.name = document.getElementById('spoc-name-input').value;
+            companyState.company.spoc.email = document.getElementById('spoc-email-input').value;
+            companyState.company.spoc.phone = document.getElementById('spoc-phone-input').value;
+            companyState.company.spoc.designation = document.getElementById('spoc-designation').value;
+            companyState.company.email = generateCompanyEmail(companyState.company.name);
+            
+            companyState.authenticated = true;
+            
+            // Switch to post-auth view
+            document.getElementById('pre-auth-container').style.display = 'none';
+            document.getElementById('post-auth-container').style.display = 'block';
+            
+            // Close modal
+            closeModal('auth-modal');
+            
+            // Update UI
+            updateCompanyDisplay();
+            
+            showSuccess('Welcome to bhratha.LTD', 'Your company is now onboarded and ready to create time-respecting jobs!');
+        }
+
+        function updateCompanyDisplay() {
+            // Update company info
+            document.getElementById('company-name-display').textContent = companyState.company.name;
+            document.getElementById('company-email-display').textContent = companyState.company.email;
+            document.getElementById('spoc-name').textContent = companyState.company.spoc.name;
+            document.getElementById('company-spoc').textContent = companyState.company.spoc.name;
+            
+            // Update profile section
+            document.getElementById('company-name-full').textContent = companyState.company.name;
+            document.getElementById('company-gst').textContent = companyState.company.gst;
+            document.getElementById('company-pan').textContent = companyState.company.pan;
+            document.getElementById('company-tan').textContent = companyState.company.tan;
+            document.getElementById('company-website').textContent = companyState.company.website;
+            document.getElementById('company-website').href = companyState.company.website;
+            document.getElementById('spoc-full-name').textContent = companyState.company.spoc.name;
+            document.getElementById('spoc-email').textContent = companyState.company.email;
+            document.getElementById('spoc-mobile').textContent = companyState.company.spoc.phone;
+            document.getElementById('company-bhratha-email').textContent = companyState.company.email;
+            
+            // Update stats
+            document.getElementById('company-balance').textContent = formatCurrency(companyState.stats.totalEscrow);
+            document.getElementById('escrow-balance').textContent = formatCurrency(companyState.stats.totalEscrow);
+            document.getElementById('total-escrow').textContent = formatCurrency(companyState.stats.totalEscrow);
+            document.getElementById('total-paid').textContent = formatCurrency(companyState.stats.totalPaid);
+            document.getElementById('platform-fees').textContent = formatCurrency(companyState.stats.platformFees);
+            document.getElementById('active-jobs-count').textContent = companyState.stats.activeJobs;
+            document.getElementById('completed-jobs-count').textContent = companyState.stats.completedJobs;
+            document.getElementById('total-spent').textContent = formatCurrency(companyState.stats.totalSpent);
+            document.getElementById('on-time-rate').textContent = companyState.stats.onTimeRate + '%';
+        }
+
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                companyState.authenticated = false;
+                document.getElementById('pre-auth-container').style.display = 'block';
+                document.getElementById('post-auth-container').style.display = 'none';
+                showSection('about');
+            }
+        }
+
+        // ==================== JOB CREATION ====================
+        function addMilestone() {
+            const container = document.getElementById('milestones-container');
+            const milestoneCount = container.children.length;
+            
+            const milestoneDiv = document.createElement('div');
+            milestoneDiv.className = 'milestone-item';
+            milestoneDiv.innerHTML = `
+                <div class="flex justify-between mb-2">
+                    <input type="text" class="form-input-ltd bg-transparent border-none p-0" placeholder="Milestone ${milestoneCount + 1} description">
+                    <input type="number" class="form-input-ltd bg-transparent border-none p-0 w-24" placeholder="₹">
+                </div>
+                <textarea class="form-input-ltd bg-transparent border-none p-0 text-sm" rows="2" placeholder="Acceptance criteria"></textarea>
+                <button onclick="removeMilestone(this)" class="text-red-500 text-sm mt-2">
+                    <i class="fas fa-trash mr-1"></i>Remove
+                </button>
+            `;
+            
+            container.appendChild(milestoneDiv);
+        }
+
+        function removeMilestone(button) {
+            if (document.getElementById('milestones-container').children.length > 1) {
+                button.parentElement.remove();
+            }
+        }
+
+        function addSkill() {
+            const skillInput = document.getElementById('new-skill');
+            const skill = skillInput.value.trim();
+            
+            if (skill) {
+                const skillsContainer = document.getElementById('skills-tags');
+                const skillTag = document.createElement('div');
+                skillTag.className = 'px-3 py-1 bg-purple-500/20 text-purple-500 rounded-full text-sm flex items-center';
+                skillTag.innerHTML = `
+                    ${skill}
+                    <button onclick="this.parentElement.remove()" class="ml-2 text-xs">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                skillsContainer.appendChild(skillTag);
+                skillInput.value = '';
+            }
+        }
+
+        function createJob() {
+            const jobType = document.querySelector('.job-type-option.active').dataset.type;
+            const title = document.getElementById('job-title').value;
+            const description = document.getElementById('job-description').value;
+            const budget = parseInt(document.getElementById('job-budget').value) || 0;
+            const duration = parseInt(document.getElementById('job-duration').value) || 1;
+            
+            if (!title || !description || budget === 0) {
+                alert('Please fill all required fields');
+                return;
+            }
+            
+            // Collect milestones
+            const milestones = [];
+            document.querySelectorAll('#milestones-container .milestone-item').forEach(item => {
+                const desc = item.querySelector('input[type="text"]').value;
+                const amount = parseInt(item.querySelector('input[type="number"]').value) || 0;
+                const criteria = item.querySelector('textarea').value;
+                
+                if (desc && amount > 0) {
+                    milestones.push({
+                        description: desc,
+                        amount: amount,
+                        criteria: criteria,
+                        status: 'pending',
+                        createdAt: new Date().toISOString()
+                    });
+                }
+            });
+            
+            if (milestones.length === 0) {
+                alert('Please add at least one milestone');
+                return;
+            }
+            
+            // Collect skills
+            const skills = [];
+            document.querySelectorAll('#skills-tags > div').forEach(tag => {
+                skills.push(tag.childNodes[0].textContent.trim());
+            });
+            
+            // Create job object
+            const newJob = {
+                id: Date.now(),
+                title: title,
+                description: description,
+                type: jobType,
+                budget: budget,
+                duration: duration,
+                milestones: milestones,
+                skills: skills,
+                status: 'open',
+                createdAt: new Date().toISOString(),
+                company: companyState.company.name,
+                companyEmail: companyState.company.email
+            };
+            
+            // Add to state
+            companyState.jobs.push(newJob);
+            companyState.stats.activeJobs++;
+            
+            // Reset form
+            document.getElementById('job-title').value = '';
+            document.getElementById('job-description').value = '';
+            document.getElementById('job-budget').value = '';
+            document.getElementById('job-duration').value = '';
+            document.getElementById('milestones-container').innerHTML = `
+                <div class="milestone-item">
+                    <div class="flex justify-between mb-2">
+                        <input type="text" class="form-input-ltd bg-transparent border-none p-0" placeholder="Milestone description">
+                        <input type="number" class="form-input-ltd bg-transparent border-none p-0 w-24" placeholder="₹">
+                    </div>
+                    <textarea class="form-input-ltd bg-transparent border-none p-0 text-sm" rows="2" placeholder="Acceptance criteria"></textarea>
+                </div>
+            `;
+            document.getElementById('skills-tags').innerHTML = '';
+            
+            // Show success
+            showSuccess('Job Created', 'Your time-respecting job has been posted with a Godlined agreement!');
+            
+            // Go to jobs section
+            showSection('jobs');
+        }
+
+        // ==================== JOB MANAGEMENT ====================
+        function loadCompanyJobs() {
+            const container = document.getElementById('company-job-listings');
+            
+            if (companyState.jobs.length === 0) {
+                container.innerHTML = `
+                    <div class="dashboard-card-ltd text-center py-12">
+                        <i class="fas fa-briefcase text-4xl ltd-purple mb-4"></i>
+                        <h3 class="text-xl mb-2">No Jobs Yet</h3>
+                        <p class="text-gray-400 mb-6">Create your first time-respecting job</p>
+                        <button onclick="showSection('create-job')" class="btn-ltd px-6 py-3">
+                            <i class="fas fa-plus mr-2"></i>Create Job
+                        </button>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = companyState.jobs.map(job => {
+                const typeBadge = {
+                    'hand-y': 'badge-hand-y',
+                    'hand-e': 'badge-hand-e',
+                    'hand-i': 'badge-hand-i'
+                }[job.type];
+                
+                const typeLabel = {
+                    'hand-y': 'HAND-Y-MEN',
+                    'hand-e': 'HAND-E-MEN',
+                    'hand-i': 'HAND-I-MEN'
+                }[job.type];
+                
+                const totalMilestones = job.milestones.length;
+                const completedMilestones = job.milestones.filter(m => m.status === 'approved').length;
+                const progress = totalMilestones > 0 ? Math.round((completedMilestones / totalMilestones) * 100) : 0;
+                
+                return `
+                    <div class="dashboard-card-ltd mb-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">${job.title}</h3>
+                                <div class="flex items-center space-x-4 mb-2">
+                                    <div class="job-type-badge ${typeBadge}">${typeLabel}</div>
+                                    <span class="text-gray-400">${job.duration} days</span>
+                                    <span class="ltd-purple font-bold">${formatCurrency(job.budget)}</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-sm text-gray-400 mb-2">Status: ${job.status}</div>
+                                <div class="text-xs text-gray-500">Created: ${new Date(job.createdAt).toLocaleDateString()}</div>
+                            </div>
+                        </div>
+                        
+                        <p class="text-gray-400 mb-6">${job.description}</p>
+                        
+                        <!-- Progress -->
+                        <div class="mb-6">
+                            <div class="flex justify-between text-sm mb-1">
+                                <span>Milestone Progress</span>
+                                <span>${completedMilestones}/${totalMilestones} (${progress}%)</span>
+                            </div>
+                            <div class="w-full bg-gray-800 h-2 rounded-full">
+                                <div class="progress-bar" style="width: ${progress}%; background: linear-gradient(to right, var(--purple), var(--blue));"></div>
+                            </div>
+                        </div>
+                        
+                        <!-- Skills -->
+                        <div class="mb-6">
+                            <div class="text-sm text-gray-400 mb-2">Required Skills:</div>
+                            <div class="flex flex-wrap gap-2">
+                                ${job.skills.map(skill => `
+                                    <span class="px-3 py-1 bg-gray-800 rounded-full text-sm">${skill}</span>
+                                `).join('')}
+                            </div>
+                        </div>
+                        
+                        <!-- Actions -->
+                        <div class="flex justify-between items-center">
+                            <div class="text-sm text-gray-400">
+                                ${job.milestones.length} milestones | ${formatCurrency(job.milestones.reduce((sum, m) => sum + m.amount, 0))} total
+                            </div>
+                            <div class="space-x-2">
+                                <button onclick="viewJobDetails(${job.id})" class="px-4 py-2 border border-purple-500 text-purple-500 rounded hover:bg-purple-500 hover:text-white transition">
+                                    <i class="fas fa-eye mr-2"></i>View
+                                </button>
+                                <button onclick="manageMilestones(${job.id})" class="px-4 py-2 border border-blue-500 text-blue-500 rounded hover:bg-blue-500 hover:text-white transition">
+                                    <i class="fas fa-tasks mr-2"></i>Milestones
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function filterCompanyJobs() {
+            const type = document.getElementById('filter-job-type').value;
+            const status = document.getElementById('filter-job-status').value;
+            
+            // This would filter jobs in a real implementation
+            console.log('Filtering company jobs:', { type, status });
+            showSuccess('Filters Applied', 'Jobs have been filtered based on your criteria.');
+        }
+
+        // ==================== MILESTONE MANAGEMENT ====================
+        function loadMilestones(filter = 'pending') {
+            const container = document.getElementById('milestones-list');
+            
+            // Collect all milestones from all jobs
+            const allMilestones = [];
+            companyState.jobs.forEach(job => {
+                job.milestones.forEach(milestone => {
+                    allMilestones.push({
+                        ...milestone,
+                        jobId: job.id,
+                        jobTitle: job.title,
+                        jobType: job.type
+                    });
+                });
+            });
+            
+            // Filter milestones
+            const filteredMilestones = allMilestones.filter(m => {
+                if (filter === 'pending') return m.status === 'submitted';
+                if (filter === 'approved') return m.status === 'approved';
+                if (filter === 'paid') return m.status === 'paid';
+                return true;
+            });
+            
+            if (filteredMilestones.length === 0) {
+                container.innerHTML = `
+                    <div class="dashboard-card-ltd text-center py-12">
+                        <i class="fas fa-tasks text-4xl ltd-purple mb-4"></i>
+                        <h3 class="text-xl mb-2">No Milestones</h3>
+                        <p class="text-gray-400 mb-6">${filter === 'pending' ? 'No milestones pending approval' : 'No milestones in this category'}</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            container.innerHTML = filteredMilestones.map(milestone => {
+                const typeBadge = {
+                    'hand-y': 'badge-hand-y',
+                    'hand-e': 'badge-hand-e',
+                    'hand-i': 'badge-hand-i'
+                }[milestone.jobType];
+                
+                const typeLabel = {
+                    'hand-y': 'HAND-Y-MEN',
+                    'hand-e': 'HAND-E-MEN',
+                    'hand-i': 'HAND-I-MEN'
+                }[milestone.jobType];
+                
+                return `
+                    <div class="dashboard-card-ltd mb-6">
+                        <div class="flex justify-between items-start mb-4">
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">${milestone.jobTitle}</h3>
+                                <div class="flex items-center space-x-4 mb-2">
+                                    <div class="job-type-badge ${typeBadge}">${typeLabel}</div>
+                                    <span class="text-gray-400">Milestone</span>
+                                </div>
+                            </div>
+                            <div class="text-right">
+                                <div class="text-2xl ltd-purple font-bold">${formatCurrency(milestone.amount)}</div>
+                                <div class="text-sm text-gray-400">${milestone.status}</div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-6">
+                            <h4 class="font-bold mb-2">${milestone.description}</h4>
+                            <p class="text-gray-400">${milestone.criteria || 'No acceptance criteria specified'}</p>
+                        </div>
+                        
+                        <div class="flex justify-between items-center">
+                            <div class="text-sm text-gray-400">
+                                Submitted: ${new Date(milestone.createdAt).toLocaleDateString()}
+                            </div>
+                            <div class="space-x-2">
+                                ${milestone.status === 'submitted' ? `
+                                    <button onclick="reviewMilestone(${milestone.jobId}, ${milestone.id || 0})" class="btn-ltd px-4 py-2">
+                                        <i class="fas fa-check mr-2"></i>Review
+                                    </button>
+                                ` : ''}
+                                ${milestone.status === 'approved' ? `
+                                    <button onclick="payMilestone(${milestone.jobId}, ${milestone.id || 0})" class="btn-ltd px-4 py-2">
+                                        <i class="fas fa-rupee-sign mr-2"></i>Pay Now
+                                    </button>
+                                ` : ''}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function reviewMilestone(jobId, milestoneId) {
+            // Find the job and milestone
+            const job = companyState.jobs.find(j => j.id === jobId);
+            if (!job) return;
+            
+            const milestone = job.milestones[milestoneId] || job.milestones.find(m => !m.id || m.id === milestoneId);
+            if (!milestone) return;
+            
+            // Update modal content
+            const modalContent = document.getElementById('milestone-modal-content');
+            modalContent.innerHTML = `
+                <div class="mb-6">
+                    <h4 class="text-lg mb-4">${milestone.description}</h4>
+                    <p class="text-gray-400 mb-6">${milestone.criteria || 'No acceptance criteria specified'}</p>
+                    
+                    <div class="p-4 bg-gray-900 rounded-lg mb-6">
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-400">Job</span>
+                            <span class="font-bold">${job.title}</span>
+                        </div>
+                        <div class="flex justify-between mb-2">
+                            <span class="text-gray-400">Amount</span>
+                            <span class="ltd-purple font-bold">${formatCurrency(milestone.amount)}</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-gray-400">Worker</span>
+                            <span>John Doe (Verified)</span>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6">
+                        <label class="block mb-2 text-sm">Review Notes</label>
+                        <textarea id="review-notes" class="form-input-ltd" rows="3" placeholder="Add review notes (optional)"></textarea>
+                    </div>
+                </div>
+                
+                <div class="flex space-x-4">
+                    <button onclick="approveMilestone(${jobId}, ${milestoneId})" class="btn-ltd flex-1 py-3">
+                        <i class="fas fa-check-circle mr-2"></i>Approve
+                    </button>
+                    <button onclick="rejectMilestone(${jobId}, ${milestoneId})" class="flex-1 py-3 border border-red-500 text-red-500 rounded hover:bg-red-500 hover:text-white transition">
+                        <i class="fas fa-times-circle mr-2"></i>Reject
+                    </button>
+                </div>
+            `;
+            
+            showModal('milestone-modal');
+        }
+
+        function approveMilestone(jobId, milestoneId) {
+            const job = companyState.jobs.find(j => j.id === jobId);
+            if (job) {
+                const milestone = job.milestones[milestoneId] || job.milestones.find(m => !m.id || m.id === milestoneId);
+                if (milestone) {
+                    milestone.status = 'approved';
+                    
+                    // Update stats
+                    companyState.stats.totalSpent += milestone.amount;
+                    
+                    // Update UI
+                    updateCompanyDisplay();
+                    loadMilestones('pending');
+                    
+                    closeModal('milestone-modal');
+                    showSuccess('Milestone Approved', `Payment of ${formatCurrency(milestone.amount)} has been approved for release.`);
+                }
+            }
+        }
+
+        function rejectMilestone(jobId, milestoneId) {
+            const notes = document.getElementById('review-notes').value;
+            closeModal('milestone-modal');
+            showSuccess('Milestone Rejected', 'Milestone has been rejected. Worker has been notified with feedback.');
+        }
+
+        // ==================== BILLING & ESCROW ====================
+        function showAddEscrowModal() {
+            showModal('escrow-modal');
+        }
+
+        function setEscrowAmount(amount) {
+            document.getElementById('escrow-amount-display').textContent = formatCurrency(amount);
+            document.getElementById('custom-escrow').value = amount;
+        }
+
+        function processEscrowPayment() {
+            const amount = parseInt(document.getElementById('custom-escrow').value) || 0;
+            const method = document.getElementById('escrow-payment-method').value;
+            
+            if (amount < 10000) {
+                alert('Minimum escrow amount is ₹10,000');
+                return;
+            }
+            
+            // Calculate platform fee (2%)
+            const platformFee = Math.round(amount * 0.02);
+            const netAmount = amount - platformFee;
+            
+            // Update company state
+            companyState.stats.totalEscrow += netAmount;
+            companyState.stats.platformFees += platformFee;
+            
+            // Add transaction
+            companyState.transactions.push({
+                id: Date.now(),
+                type: 'escrow_add',
+                amount: amount,
+                fee: platformFee,
+                net: netAmount,
+                method: method,
+                date: new Date().toISOString(),
+                status: 'completed'
+            });
+            
+            // Update UI
+            updateCompanyDisplay();
+            loadTransactions();
+            
+            closeModal('escrow-modal');
+            showSuccess('Escrow Added', `${formatCurrency(netAmount)} has been added to your escrow balance. ${formatCurrency(platformFee)} platform fee applied.`);
+        }
+
+        function loadTransactions() {
+            const container = document.getElementById('transactions-list');
+            
+            if (companyState.transactions.length === 0) {
+                container.innerHTML = '<p class="text-gray-400 text-center py-4">No transactions yet</p>';
+                return;
+            }
+            
+            container.innerHTML = companyState.transactions.map(tx => {
+                const isPositive = tx.type === 'escrow_add';
+                const icon = isPositive ? 'fa-plus-circle' : 'fa-minus-circle';
+                const colorClass = isPositive ? 'text-green-500' : 'text-red-500';
+                
+                return `
+                    <div class="flex justify-between items-center py-3 border-b border-gray-800">
+                        <div>
+                            <div class="font-medium">${tx.type === 'escrow_add' ? 'Escrow Addition' : 'Payment to Worker'}</div>
+                            <div class="text-sm text-gray-400">${new Date(tx.date).toLocaleDateString()} • ${tx.method.toUpperCase()}</div>
+                        </div>
+                        <div class="text-right">
+                            <div class="font-bold ${colorClass}">
+                                <i class="fas ${icon} mr-2"></i>
+                                ${isPositive ? '+' : '-'}${formatCurrency(tx.amount)}
+                            </div>
+                            <div class="text-sm text-gray-400">Net: ${formatCurrency(tx.net)}</div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function loadInvoices() {
+            const container = document.getElementById('invoices-table');
+            
+            if (companyState.invoices.length === 0) {
+                container.innerHTML = `
+                    <tr>
+                        <td colspan="5" class="text-center py-4 text-gray-400">No invoices yet</td>
+                    </tr>
+                `;
+                return;
+            }
+            
+            // In a real implementation, this would load actual invoices
+        }
+
+        // ==================== MODAL FUNCTIONS ====================
+        function showModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        function toggleCheckbox(element) {
+            element.classList.toggle('checked');
+        }
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set up job type selection
+            document.querySelectorAll('.job-type-option').forEach(option => {
+                option.addEventListener('click', function() {
+                    document.querySelectorAll('.job-type-option').forEach(opt => {
+                        opt.classList.remove('active');
+                        opt.classList.remove('border-purple-500');
+                    });
+                    this.classList.add('active');
+                    this.classList.add('border-purple-500');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
